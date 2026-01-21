@@ -36,14 +36,12 @@ main {
 }
 
 .advice-container {
-
   position: relative;
   flex-direction: column;
   padding: 2rem 2rem 3rem 2rem;
   text-align: center;
   align-self: center;
-  max-width: 420px;
-
+  max-width: 450px;
   border-radius: 12px;
   background-color: var(--blue-900);
 }
@@ -53,7 +51,6 @@ main {
   text-transform: uppercase;
   letter-spacing: 4px;
   font-size: .6rem;
-
 }
 
 
@@ -61,7 +58,6 @@ main {
   text-align: center;
   color: var(--blue-200);
   font-size: 1.5rem;
-
   margin: 1rem 0;
 }
 
@@ -80,7 +76,6 @@ main {
   justify-self: center;
   position: absolute;
   bottom: -10%;
-
   border-radius: 50%;
   padding: 15px 15px;
   border: none;
@@ -90,14 +85,47 @@ main {
 .advice__button:hover {
   cursor: pointer;
   box-shadow: 2px 0px 15px 2px var(--green-300);
+  transition: 1s;
 }
+
+
+
+.advice__button:active {
+  padding: 13px 13px;
+  box-shadow: 1px 0px 12px 1px var(--green-300);
+  transition: .3s;
+}
+
 
 .advice__button-svg {
   width: 18px;
   height: 18px;
   display: block;
-
+  fill: black;
+  rotate: 0;
+  transition: .2s;
 }
+
+
+
+.advice__button:hover .advice__button-svg {
+  fill: rgb(22, 88, 17);
+  rotate: 45deg;
+  transition: .3s;
+}
+
+
+
+.advice__button:active .advice__button-svg {
+  fill: rgb(16, 61, 11);
+  rotate: 45deg;
+  transition: .1s;
+  animation-name: jump;
+  animation-duration: 1s;
+  animation-direction: alternate;
+}
+
+
 
 .attribution {
   text-align: center;
