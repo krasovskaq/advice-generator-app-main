@@ -55,7 +55,7 @@ main {
   padding: 2rem 2rem 3rem 2rem;
   text-align: center;
   align-self: center;
-  max-width: 450px;
+  max-width: 500px;
   border-radius: 12px;
   background-color: var(--blue-900);
 }
@@ -84,6 +84,14 @@ main {
   max-width: 100%;
 }
 
+.advice__button--disabled {
+  background-color: gray;
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: .8;
+}
+
+
 .advice__button {
   display: flex;
   align-self: center;
@@ -96,11 +104,14 @@ main {
   background-color: var(--green-300);
 }
 
+
+
+
 /* hover */
 .advice__button:hover {
   cursor: pointer;
   box-shadow: 0px 0px 8px 2px var(--green-300);
-  transition: 2s;
+  transition: box-shadow 0.3s ease;
   animation: shadowHover 4s infinite linear;
 }
 
@@ -109,7 +120,7 @@ main {
 .advice__button:active {
   padding: 13px 13px;
   box-shadow: 1px 0px 12px 1px var(--green-300);
-  transition: .3s;
+
 }
 
 
@@ -119,7 +130,7 @@ main {
   display: block;
   fill: black;
   rotate: 0;
-  transition: .2s;
+
 }
 
 /* hover */
