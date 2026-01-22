@@ -12,7 +12,15 @@
   --blue-900: hsl(217, 19%, 24%);
   --blue-950: hsl(218, 23%, 16%);
 
+  /* CUSTOM */
+  --green-1: hsl(116, 68%, 21%);
+  --green-2: hsl(116, 68%, 21%);
+
 }
+
+/* =====================
+   Reset 
+===================== */
 
 * {
   box-sizing: border-box;
@@ -22,21 +30,23 @@
 }
 
 
+/* =====================
+   Base
+===================== */
+
 body {
   min-height: 100vh;
-  font-size: 28px;
+  font-size: 16px;
   font-weight: 800;
   display: flex;
   flex-direction: column;
-
   background-color: var(--blue-950);
 }
+
 
 /* =====================
    Layout 
 ===================== */
-
-
 main {
   display: flex;
   flex-grow: 1;
@@ -44,9 +54,8 @@ main {
 
 }
 
-
 /* =====================
-  Components 
+   Components (mobile)
 ===================== */
 
 .advice-container {
@@ -55,10 +64,11 @@ main {
   padding: 2rem 2rem 3rem 2rem;
   text-align: center;
   align-self: center;
-  max-width: 500px;
+  max-width: 330px;
   border-radius: 12px;
   background-color: var(--blue-900);
 }
+
 
 .advice__header {
   color: var(--green-300);
@@ -66,7 +76,6 @@ main {
   letter-spacing: 4px;
   font-size: .6rem;
 }
-
 
 .advice__paragraph {
   text-align: center;
@@ -91,7 +100,6 @@ main {
   opacity: .8;
 }
 
-
 .advice__button {
   display: flex;
   align-self: center;
@@ -104,9 +112,6 @@ main {
   background-color: var(--green-300);
 }
 
-
-
-
 /* hover */
 .advice__button:hover {
   cursor: pointer;
@@ -115,7 +120,6 @@ main {
   animation: shadowHover 4s infinite linear;
 }
 
-
 /* active */
 .advice__button:active {
   padding: 13px 13px;
@@ -123,19 +127,17 @@ main {
 
 }
 
-
 .advice__button-svg {
   width: 18px;
   height: 18px;
   display: block;
   fill: black;
   rotate: 0;
-
 }
 
 /* hover */
 .advice__button:hover .advice__button-svg {
-  fill: rgb(22, 88, 17);
+  fill: var(--green-1);
   animation-name: drag;
   animation-duration: 8s;
   animation-delay: .5s;
@@ -144,7 +146,7 @@ main {
 
 /* active*/
 .advice__button:active .advice__button-svg {
-  fill: rgb(26, 84, 20);
+  fill: var(--green-2);
 }
 
 .attribution {
@@ -152,6 +154,27 @@ main {
   font-size: .5rem;
 }
 
+.attribution a {
+  text-decoration: none;
+}
+
+@media (min-width: 1200px) {
+
+  body {
+    font-size: 28px;
+
+  }
+
+  .advice-container {
+    max-width: 500px;
+  }
+
+  .advice__button-svg {
+    width: 16px;
+    height: 16px;
+
+  }
+}
 
 /* =====================
   Animations 
@@ -218,5 +241,3 @@ main {
     box-shadow: 0px 0px 8px 2px var(--green-300);
   }
 }
-
-@media (max-width: 320px) {}
