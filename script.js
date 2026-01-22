@@ -12,10 +12,25 @@ async function adviceRequest(url) {
     console.error(error);
   }
 }
+function typeText(element, text, speed = 40) {
+  element.textContent = "“";
+  let index = 0;
+
+  const interval = setInterval(() => {
+    element.textContent += text[index];
+    index++;
+
+    if (index === text.length) {
+      element.textContent += "”";
+      clearInterval(interval);
+    }
+  }, speed);
+}
 
 function setAdvice(result) {
   adviceHeader.innerText = `Advice #${result.id}`;
-  adviceParagraph.innerText = `“${result.advice}”`;
+  typeText(adviceParagraph, result.advice);
 }
+
 adviceRequest(url);
 adviceButton.addEventListener("click", () => adviceRequest(url));
