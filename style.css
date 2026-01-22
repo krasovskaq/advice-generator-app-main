@@ -1,3 +1,7 @@
+/* =====================
+   Base 
+===================== */
+
 :root {
   /* PRIMARY */
   --blue-200: hsl(193, 38%, 86%);
@@ -28,12 +32,22 @@ body {
   background-color: var(--blue-950);
 }
 
+/* =====================
+   Layout 
+===================== */
+
+
 main {
   display: flex;
   flex-grow: 1;
   justify-content: center;
 
 }
+
+
+/* =====================
+  Components 
+===================== */
 
 .advice-container {
   position: relative;
@@ -82,14 +96,16 @@ main {
   background-color: var(--green-300);
 }
 
+/* hover */
 .advice__button:hover {
   cursor: pointer;
-  box-shadow: 2px 0px 15px 2px var(--green-300);
-  transition: 1s;
+  box-shadow: 0px 0px 8px 2px var(--green-300);
+  transition: 2s;
+  animation: shadowHover 4s infinite linear;
 }
 
 
-
+/* active */
 .advice__button:active {
   padding: 13px 13px;
   box-shadow: 1px 0px 12px 1px var(--green-300);
@@ -106,30 +122,90 @@ main {
   transition: .2s;
 }
 
-
-
+/* hover */
 .advice__button:hover .advice__button-svg {
   fill: rgb(22, 88, 17);
-  rotate: 45deg;
-  transition: .3s;
+  animation-name: drag;
+  animation-duration: 8s;
+  animation-delay: .5s;
+  animation-iteration-count: infinite;
 }
 
-
-
+/* active*/
 .advice__button:active .advice__button-svg {
-  fill: rgb(16, 61, 11);
-  rotate: 45deg;
-  transition: .1s;
-  animation-name: jump;
-  animation-duration: 1s;
-  animation-direction: alternate;
+  fill: rgb(26, 84, 20);
 }
-
-
 
 .attribution {
   text-align: center;
   font-size: .5rem;
+}
+
+
+/* =====================
+  Animations 
+===================== */
+
+@keyframes drag {
+
+  0% {
+    rotate: 0;
+  }
+
+  10% {
+    rotate: 8deg;
+  }
+
+  15% {
+    rotate: -5deg;
+  }
+
+  18% {
+    rotate: 5deg;
+  }
+
+  20% {
+    rotate: -6deg;
+  }
+
+  25% {
+
+    rotate: 15deg;
+  }
+
+  28% {
+    rotate: -25deg;
+  }
+
+
+  33% {
+    rotate: 8deg;
+  }
+
+  35% {
+    rotate: 3deg;
+  }
+
+  45% {
+    rotate: 0deg;
+  }
+
+  100% {
+    rotate: 0deg;
+  }
+
+}
+
+@keyframes shadowHover {
+
+  50% {
+    box-shadow: 0px 0px 15px 2px var(--green-300);
+  }
+
+
+  100% {
+    box-shadow: 0px 0px 8px 2px var(--green-300);
+  }
 }
 
 @media (max-width: 320px) {}
